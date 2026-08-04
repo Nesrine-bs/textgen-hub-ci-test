@@ -13,6 +13,19 @@ export interface Invoice {
   dueDate: Date;
 }
 
+/**
+ * Liste de factures de démo en mémoire (pas de persistance), sur le modèle
+ * du tableau `users: User[]` de `src/services/auth.service.ts`.
+ * Couvre les 4 statuts ainsi que des échéances passées et futures.
+ */
+const invoices: Invoice[] = [
+  { id: 'INV-101', amountHT: 500, vatRate: 0.2, status: 'sent', dueDate: new Date('2020-01-01') },
+  { id: 'INV-102', amountHT: 800, vatRate: 0.2, status: 'draft', dueDate: new Date('2020-02-01') },
+  { id: 'INV-103', amountHT: 300, vatRate: 0.2, status: 'paid', dueDate: new Date('2020-03-01') },
+  { id: 'INV-104', amountHT: 450, vatRate: 0.2, status: 'cancelled', dueDate: new Date('2020-04-01') },
+  { id: 'INV-105', amountHT: 620, vatRate: 0.2, status: 'sent', dueDate: new Date('2099-01-01') },
+];
+
 export function calculateTTC(invoice: Invoice): number {
   return Math.round(invoice.amountHT * (1 + invoice.vatRate) * 100) / 100;
 }
@@ -20,6 +33,10 @@ export function calculateTTC(invoice: Invoice): number {
 export function isOverdue(invoice: Invoice, today: Date = new Date()): boolean {
   if (invoice.status === 'paid' || invoice.status === 'cancelled') return false;
   return invoice.dueDate.getTime() < today.getTime();
+}
+
+export function listOverdueInvoices(today: Date = new Date()): Invoice[] {
+  return invoices.filter((invoice) => isOverdue(invoice, today));
 }
 
 export function applyLatePenalty(invoice: Invoice, today: Date = new Date()): number {
