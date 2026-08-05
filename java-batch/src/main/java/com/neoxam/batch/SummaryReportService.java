@@ -7,8 +7,8 @@ import java.util.Locale;
 /**
  * Génération d'un rapport de synthèse réutilisable, en texte brut.
  * Fonction pure : aucun effet de bord (pas de log, pas d'accès DB/HTTP/fichier).
- * Indépendant de BatchReportService/ReportLine (double, bug #5 volontaire) :
- * les montants sont manipulés en BigDecimal, conformément à la convention du dépôt.
+ * Indépendant de BatchReportService/ReportLine : les montants sont manipulés
+ * en BigDecimal, conformément à la convention du dépôt.
  */
 public class SummaryReportService {
 
