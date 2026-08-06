@@ -1,10 +1,10 @@
 import { ReportLine } from '../LegacyRenderer';
 import { ReportStrategy } from './reportStrategy';
+import { sumLines } from '../reportMath';
 
 export class AnnualReportFormatter implements ReportStrategy {
   render(lines: ReportLine[]): string {
-    let total = 0;
-    for (const l of lines) total += l.amount;
+    const total = sumLines(lines);
     return (
       `=== RAPPORT ANNUEL ===\n` +
       lines.map((l) => `${l.label}: ${l.amount.toFixed(2)} €`).join('\n') +

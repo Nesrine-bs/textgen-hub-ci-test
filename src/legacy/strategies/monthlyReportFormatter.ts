@@ -1,11 +1,11 @@
 import { ReportLine } from '../LegacyRenderer';
 import { ReportStrategy } from './reportStrategy';
+import { sumLines, averageLines } from '../reportMath';
 
 export class MonthlyReportFormatter implements ReportStrategy {
   render(lines: ReportLine[]): string {
-    let total = 0;
-    for (const l of lines) total += l.amount;
-    const avg = lines.length ? total / lines.length : 0;
+    const total = sumLines(lines);
+    const avg = averageLines(lines);
     return (
       `=== RAPPORT MENSUEL ===\n` +
       lines.map((l) => `${l.label}: ${l.amount.toFixed(2)} €`).join('\n') +
