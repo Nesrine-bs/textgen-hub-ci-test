@@ -13,6 +13,7 @@
  */
 
 import { ReportSender, ConsoleReportSender } from './reportSender';
+import { reportStrategies } from './strategies';
 
 export type ReportType = 'daily' | 'weekly' | 'monthly' | 'annual';
 
@@ -25,47 +26,11 @@ export class LegacyRenderer {
   constructor(private readonly sender: ReportSender = new ConsoleReportSender()) {}
 
   generate(type: ReportType, lines: ReportLine[]): string {
-    switch (type) {
-      case 'daily': {
-        let total = 0;
-        for (const l of lines) total += l.amount;
-        return (
-          `=== RAPPORT JOURNALIER ===\n` +
-          lines.map((l) => `${l.label}: ${l.amount.toFixed(2)} €`).join('\n') +
-          `\nTOTAL: ${total.toFixed(2)} €`
-        );
-      }
-      case 'weekly': {
-        let total = 0;
-        for (const l of lines) total += l.amount;
-        return (
-          `=== RAPPORT HEBDOMADAIRE ===\n` +
-          lines.map((l) => `${l.label}: ${l.amount.toFixed(2)} €`).join('\n') +
-          `\nTOTAL SEMAINE: ${total.toFixed(2)} €`
-        );
-      }
-      case 'monthly': {
-        let total = 0;
-        for (const l of lines) total += l.amount;
-        const avg = lines.length ? total / lines.length : 0;
-        return (
-          `=== RAPPORT MENSUEL ===\n` +
-          lines.map((l) => `${l.label}: ${l.amount.toFixed(2)} €`).join('\n') +
-          `\nTOTAL: ${total.toFixed(2)} € (moyenne: ${avg.toFixed(2)} €)`
-        );
-      }
-      case 'annual': {
-        let total = 0;
-        for (const l of lines) total += l.amount;
-        return (
-          `=== RAPPORT ANNUEL ===\n` +
-          lines.map((l) => `${l.label}: ${l.amount.toFixed(2)} €`).join('\n') +
-          `\nTOTAL ANNÉE: ${total.toFixed(2)} €`
-        );
-      }
-      default:
-        throw new Error(`Type de rapport inconnu: ${type}`);
+    const formatter = reportStrategies[type];
+    if (!formatter) {
+      throw new Error(`Type de rapport inconnu: ${type}`);
     }
+    return formatter.render(lines);
   }
 
   send(type: ReportType, content: string, recipient: string): void {
