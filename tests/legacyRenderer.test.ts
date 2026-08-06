@@ -1,4 +1,5 @@
 import { LegacyRenderer, ReportLine, ReportType } from '../src/legacy/LegacyRenderer';
+import { ReportSender } from '../src/legacy/reportSender';
 
 describe('LegacyRenderer.generate', () => {
   const lines: ReportLine[] = [
@@ -53,5 +54,19 @@ describe('LegacyRenderer.send', () => {
     expect(logSpy).toHaveBeenCalled();
 
     logSpy.mockRestore();
+  });
+
+  it('délègue l\'envoi au ReportSender injecté', () => {
+    const calls: Array<{ type: string; content: string; recipient: string }> = [];
+    const fakeSender: ReportSender = {
+      send: (type, content, recipient) => {
+        calls.push({ type, content, recipient });
+      },
+    };
+    const renderer = new LegacyRenderer(fakeSender);
+
+    renderer.send('daily', 'contenu', 'client@test.fr');
+
+    expect(calls).toEqual([{ type: 'daily', content: 'contenu', recipient: 'client@test.fr' }]);
   });
 });

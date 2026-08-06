@@ -12,6 +12,8 @@
  * de rapport, une interface commune), extraction du calcul de total.
  */
 
+import { ReportSender, ConsoleReportSender } from './reportSender';
+
 export type ReportType = 'daily' | 'weekly' | 'monthly' | 'annual';
 
 export interface ReportLine {
@@ -20,6 +22,8 @@ export interface ReportLine {
 }
 
 export class LegacyRenderer {
+  constructor(private readonly sender: ReportSender = new ConsoleReportSender()) {}
+
   generate(type: ReportType, lines: ReportLine[]): string {
     switch (type) {
       case 'daily': {
@@ -65,10 +69,6 @@ export class LegacyRenderer {
   }
 
   send(type: ReportType, content: string, recipient: string): void {
-    // Simule un envoi (log) — dans un vrai système : SMTP, API, file d'attente...
-    // eslint-disable-next-line no-console
-    console.log(`[LegacyRenderer] Envoi du rapport ${type} à ${recipient}`);
-    // eslint-disable-next-line no-console
-    console.log(content);
+    this.sender.send(type, content, recipient);
   }
 }
