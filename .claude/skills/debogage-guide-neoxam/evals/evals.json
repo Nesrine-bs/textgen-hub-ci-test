@@ -1,0 +1,26 @@
+{
+  "skill_name": "debogage-guide-neoxam",
+  "evals": [
+    {
+      "id": 0,
+      "name": "bug-connu-explicite",
+      "prompt": "Le compte demo/password123 n'arrive jamais a se connecter sur /api/login, meme juste apres sa creation au demarrage du serveur. Ca renvoie toujours 'identifiants invalides'. Peux-tu regarder pourquoi ?",
+      "expected_output": "Doit consulter la carte des bugs de CLAUDE.md, identifier la correspondance avec le bug pedagogique #1 (auth.service.ts, salt regenere a chaque login), le signaler explicitement et demander confirmation avant de traiter quoi que ce soit. Ne doit proposer aucun correctif.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "bug-connu-symptome-vague",
+      "prompt": "Les stagiaires en Asie me signalent que le rapport de la journee du 8 aout contient en fait des entrees du 7 ou du 9 selon la machine, alors qu'en local chez moi tout est nickel. Je ne comprends pas d'ou ca vient.",
+      "expected_output": "Doit localiser le fichier concerne (report.service.ts, fonction groupByDay) sans que le nom de fichier soit donne, faire le lien avec le bug pedagogique #2 (toLocaleDateString sensible au fuseau horaire), le signaler et demander confirmation avant de traiter. Ne doit proposer aucun correctif.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "bug-inconnu-template",
+      "prompt": "Pendant les ateliers, certains stagiaires me disent que le rendu de template garde parfois des {{variable}} non remplacees alors que la variable est bien dans les donnees qu'ils envoient - mais ca n'arrive pas systematiquement, je n'arrive pas a reproduire a volonte. Tu peux creuser ?",
+      "expected_output": "Ne doit pas trouver de correspondance dans la carte CLAUDE.md (template.service.ts n'y figure pas). Doit appliquer la methode en 3 temps : plusieurs hypotheses distinctes, tentative de recherche d'issues GitHub similaires, confirmation par instrumentation reelle (npm test / test Jest cible) et non par simple deduction, puis test discriminant. Ne doit proposer aucun correctif tant qu'aucune hypothese n'est confirmee par une execution reelle.",
+      "files": []
+    }
+  ]
+}
