@@ -3,7 +3,9 @@ name: Agent - Diagnostic Issue
 on:
   issues:
     types: [opened]
-
+permissions:
+  contents: read
+  issues: write
 jobs:
   diagnostic:
     runs-on: ubuntu-latest
