@@ -1,0 +1,23 @@
+name: Agent - Veille reguliere
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'   # minimum reel impose par GitHub, souvent decale de 5 a 30 min
+  workflow_dispatch:         # permet un declenchement manuel pour tester sans attendre
+
+jobs:
+  veille:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Installer Claude Code
+        run: npm install -g @anthropic-ai/claude-code
+      - name: Verifier et agir si necessaire
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          claude -p "Verifie s'il existe un fichier dans watch/incoming/. S'il y en a un, diagnostique-le et ecris un rapport dans watch/reports/. S'il n'y en a pas, ne fais rien et dis-le simplement."
